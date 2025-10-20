@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ff6b6b">
+    <title>FitPulse — Фитнес</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div id="mobile-only" class="mobile-only">
+      <header class="app-header">
+        <h1 class="brand">FitPulse</h1>
+        <div class="header-glow"></div>
+      </header>
+
+      <main class="app-content">
+        <section id="tab-home" class="tab active" role="region" aria-labelledby="nav-home">
+          <div class="hero-card">
+            <div class="hero-bg"></div>
+            <h2>Твоя форма — в твоих руках</h2>
+            <p>Короткие тренировки, учет прогресса, мотивация каждый день.</p>
+            <button id="startQuickTimer" class="btn primary pulse-btn">
+              <span class="btn-text">Быстрый таймер 10:00</span>
+              <div class="btn-glow"></div>
+            </button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat stat-1">
+              <div class="stat-icon">🔥</div>
+              <div class="stat-label">Сеансов</div>
+              <div class="stat-value" id="statSessions">0</div>
+            </div>
+            <div class="stat stat-2">
+              <div class="stat-icon">⏱️</div>
+              <div class="stat-label">Минут</div>
+              <div class="stat-value" id="statMinutes">0</div>
+            </div>
+            <div class="stat stat-3">
+              <div class="stat-icon">📊</div>
+              <div class="stat-label">ИМТ</div>
+              <div class="stat-value" id="statBMI">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-workouts" class="tab" role="region" aria-labelledby="nav-workouts">
+          <h2>Тренировки</h2>
+          <ul class="workout-list">
+            <li class="workout-item workout-cardio">
+              <div class="workout-bg"></div>
+              <div>
+                <div class="workout-title">Кардио 10 минут</div>
+                <div class="workout-meta">Легкий уровень • Без инвентаря</div>
+              </div>
+              <button class="btn small ghost workout-btn" data-timer="600">Старт</button>
+            </li>
+            <li class="workout-item workout-strength">
+              <div class="workout-bg"></div>
+              <div>
+                <div class="workout-title">Силовая 15 минут</div>
+                <div class="workout-meta">Средний уровень • Тело</div>
+              </div>
+              <button class="btn small ghost workout-btn" data-timer="900">Старт</button>
+            </li>
+            <li class="workout-item workout-stretch">
+              <div class="workout-bg"></div>
+              <div>
+                <div class="workout-title">Растяжка 8 минут</div>
+                <div class="workout-meta">Восстановление • Гибкость</div>
+              </div>
+              <button class="btn small ghost workout-btn" data-timer="480">Старт</button>
+            </li>
+          </ul>
+
+          <div class="timer-card">
+            <div class="timer-bg"></div>
+            <div id="timerDisplay" class="timer-display">10:00</div>
+            <div class="timer-controls">
+              <button id="timerStart" class="btn primary timer-btn">Старт</button>
+              <button id="timerPause" class="btn timer-btn">Пауза</button>
+              <button id="timerReset" class="btn danger timer-btn">Сброс</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-calculator" class="tab" role="region" aria-labelledby="nav-calculator">
+          <h2>Калькулятор ИМТ</h2>
+          <form id="bmiForm" class="card form">
+            <div class="form-bg"></div>
+            <label class="field">
+              <span>Рост (см)</span>
+              <input type="number" inputmode="numeric" min="80" max="250" id="heightCm" placeholder="Например, 175" required>
+            </label>
+            <label class="field">
+              <span>Вес (кг)</span>
+              <input type="number" inputmode="decimal" min="25" max="300" step="0.1" id="weightKg" placeholder="Например, 70.5" required>
+            </label>
+            <button class="btn primary calc-btn" type="submit">
+              <span>Рассчитать</span>
+              <div class="btn-glow"></div>
+            </button>
+          </form>
+          <div id="bmiResult" class="bmi-result" aria-live="polite">Введите данные выше</div>
+        </section>
+
+        <section id="tab-profile" class="tab" role="region" aria-labelledby="nav-profile">
+          <h2>Профиль</h2>
+          <form id="profileForm" class="card form">
+            <div class="form-bg"></div>
+            <label class="field">
+              <span>Имя</span>
+              <input type="text" id="displayName" maxlength="24" placeholder="Как к вам обращаться?">
+            </label>
+            <label class="field switch">
+              <span>Тёмная тема</span>
+              <div class="toggle">
+                <input type="checkbox" id="darkToggle">
+                <span class="slider"></span>
+              </div>
+            </label>
+            <button class="btn profile-btn" type="submit">Сохранить</button>
+          </form>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" role="tablist">
+        <button id="nav-home" class="nav-btn active" role="tab" aria-controls="tab-home">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-text">Главная</span>
+        </button>
+        <button id="nav-workouts" class="nav-btn" role="tab" aria-controls="tab-workouts">
+          <span class="nav-icon">💪</span>
+          <span class="nav-text">Тренировки</span>
+        </button>
+        <button id="nav-calculator" class="nav-btn" role="tab" aria-controls="tab-calculator">
+          <span class="nav-icon">🧮</span>
+          <span class="nav-text">Калькулятор</span>
+        </button>
+        <button id="nav-profile" class="nav-btn" role="tab" aria-controls="tab-profile">
+          <span class="nav-icon">👤</span>
+          <span class="nav-text">Профиль</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="not-mobile">
+      <p>Этот сайт разработан для мобильных экранов. Откройте на телефоне или уменьшите ширину окна до 480px.</p>
+    </div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
